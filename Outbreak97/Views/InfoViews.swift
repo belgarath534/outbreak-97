@@ -92,7 +92,7 @@ struct CreditsView: View {
             VStack(alignment: .leading, spacing: 14) {
                 Header(title: "Credits")
                 Text("Outbreak 97, a Leo Productions game.")
-                Text("Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0. Darkest Child, Night of Chaos, Dark Times, Darkness Speaks, Lasting Hope.")
+                Text("Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0. Darkest Child, Volatile Reaction, Dark Times, Darkness Speaks, Lasting Hope.")
                 Text("Gunshots by Vincent Sevedge, Creative Commons Attribution 3.0.")
                 Text("Zombie sounds by artisticdude, ianzazz and Antum Deluge. Creature, wood, metal and household sounds by rubberduck. Gun reloads by starninjas. Footsteps by tinyworlds. Heartbeat by bart. All from OpenGameArt.org, public domain (CC0).")
                 BigButton(title: "Back") { store.screen = .menu }

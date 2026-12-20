@@ -217,7 +217,7 @@ def build():
 
     # Music.
     song("menu", "Darkest Child", af=DESTROYED)
-    song("chase", "Night of Chaos")
+    song("chase", "Volatile Reaction")
     song("day", "Dark Times", af="volume=0.7")
     song("dead", "Darkness Speaks")
     song("rescued", "Lasting Hope")
