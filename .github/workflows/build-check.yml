@@ -1,0 +1,47 @@
+# Checks on every push that the game rules pass their tests and that the app
+# builds for iPhone, without signing. The TestFlight workflow does signed builds.
+name: Build check
+
+on:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: build-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rules:
+    name: Game rules tests
+    runs-on: ubuntu-latest
+    # The official Swift image, so it works whatever Ubuntu version GitHub is on.
+    container: swift:6.1
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+
+  iphone:
+    name: iPhone build
+    # GitHub's Intel Macs: a separate pool from the Apple-chip Macs, which are often too busy.
+    # Set the repo variable CHECK_RUNNER (for example to macos-latest or xcode-27) to use another.
+    runs-on: ${{ vars.CHECK_RUNNER || 'macos-15-intel' }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the newest Xcode on this Mac
+        run: |
+          ls -d /Applications/Xcode*.app
+          NEWEST=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$NEWEST" ]; then sudo xcode-select -s "$NEWEST"; fi
+          xcodebuild -version
+      - name: Generate the Xcode project
+        run: |
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          xcodegen generate
+      - name: Build without signing
+        run: |
+          set -o pipefail
+          xcodebuild -project Outbreak97.xcodeproj -scheme Outbreak97 -configuration Debug \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | tail -200

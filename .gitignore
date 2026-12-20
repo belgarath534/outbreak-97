@@ -1,0 +1,11 @@
+.build/
+*.xcodeproj/
+DerivedData/
+.swiftpm/
+.DS_Store
+*.p8
+build/
+fastlane/report.xml
+fastlane/README.md
+vendor/
+tools/.cache/
