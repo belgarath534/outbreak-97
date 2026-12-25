@@ -10,7 +10,7 @@ enum FightKind: Equatable { case night, encounter, training }
 
 /// Holds the game, saves it, and connects the rules to sound, speech and the screens.
 final class GameStore: ObservableObject {
-    @Published var screen: Screen = .menu
+    @Published var screen: Screen = .menu { didSet { if screen != oldValue { applyOrientation() } } }
     @Published var game: GameState?
     @Published var fight: FightKind = .night
     /// The last thing said, shown on screen too.
@@ -35,6 +35,13 @@ final class GameStore: ObservableObject {
     @Published var trainingDone = UserDefaults.standard.bool(forKey: "trainingDone") {
         didSet { UserDefaults.standard.set(trainingDone, forKey: "trainingDone") }
     }
+    /// Which way the screen turns for the whole game, and for fights.
+    @Published var gameOrientation = ScreenOrientation(rawValue: UserDefaults.standard.string(forKey: "gameOrientation") ?? "") ?? .portrait {
+        didSet { UserDefaults.standard.set(gameOrientation.rawValue, forKey: "gameOrientation"); applyOrientation() }
+    }
+    @Published var fightOrientation = FightOrientation(rawValue: UserDefaults.standard.string(forKey: "fightOrientation") ?? "") ?? .same {
+        didSet { UserDefaults.standard.set(fightOrientation.rawValue, forKey: "fightOrientation"); applyOrientation() }
+    }
 
     let audio = AudioEngine()
     let narrator = Narrator()
@@ -57,6 +64,21 @@ final class GameStore: ObservableObject {
             DispatchQueue.main.async { self?.audio.duckMusic(on) }
         }
         audio.playMusic("menu")
+        applyOrientation()
+    }
+
+    // MARK: - Orientation
+
+    func applyOrientation() {
+        var choice = gameOrientation
+        if screen == .battle {
+            switch fightOrientation {
+            case .same: break
+            case .portrait: choice = .portrait
+            case .landscape: choice = .landscape
+            }
+        }
+        OrientationLock.set(choice.mask)
     }
 
     // MARK: - Saving

@@ -68,6 +68,16 @@ struct SettingsView: View {
                 Text("Takes effect when you start a new game. Easy has slower zombies and more supplies.")
                     .font(.footnote)
             }
+            Section("Screen") {
+                Picker("Whole game", selection: $store.gameOrientation) {
+                    ForEach(ScreenOrientation.allCases, id: \.self) { Text($0.name).tag($0) }
+                }
+                Picker("Fights", selection: $store.fightOrientation) {
+                    ForEach(FightOrientation.allCases, id: \.self) { Text($0.name).tag($0) }
+                }
+                Text("Fights can turn sideways on their own, so you can hold the phone like a controller. Left and right swipes always follow the screen.")
+                    .font(.footnote)
+            }
             Section("Sound") {
                 Slider(value: $store.musicVolume, in: 0...1) { Text("Music volume") }
                     .accessibilityValue("\(Int(store.musicVolume * 100)) percent")

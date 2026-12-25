@@ -1,1 +1,1 @@
-First test build of Outbreak 97.
+Settings has a new Screen section: choose upright or sideways for the whole game, and separately for fights.

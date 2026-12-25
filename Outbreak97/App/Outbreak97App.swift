@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct Outbreak97App: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var store = GameStore()
 
     var body: some Scene {
