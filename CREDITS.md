@@ -6,7 +6,7 @@ By Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribut
 
 | File | Track | Notes |
 |---|---|---|
-| menu | Darkest Child | slowed down, bit-crushed and distorted |
+| menu | Classic Horror 3 | |
 | chase | Volatile Reaction | |
 | day | Dark Times | |
 | dead | Darkness Speaks | |

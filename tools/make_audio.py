@@ -33,7 +33,7 @@ PACKS = {
 
 # Kevin MacLeod (incompetech.com), CC BY 4.0
 SONGS = {
-    "Darkest Child": "Darkest%20Child.mp3",
+    "Classic Horror 3": "Classic%20Horror%203.mp3",
     "Gathering Darkness": "Gathering%20Darkness.mp3",
     "Night of Chaos": "Night%20of%20Chaos.mp3",
     "Volatile Reaction": "Volatile%20Reaction.mp3",
@@ -216,7 +216,7 @@ def build():
               af="lowpass=f=400,aecho=0.8:0.8:900:0.4,volume=0.5", seconds=20, stereo=True)
 
     # Music.
-    song("menu", "Darkest Child", af=DESTROYED)
+    song("menu", "Classic Horror 3")
     song("chase", "Volatile Reaction")
     song("day", "Dark Times", af="volume=0.7")
     song("dead", "Darkness Speaks")
